@@ -1,0 +1,42 @@
+name: Request Custom FDA Code Surveillance
+description: Ask to track additional FDA product codes, competitors, or predicate sets.
+title: "[Code Request] "
+labels: ["custom-request", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reaching out! Share the FDA product code(s) or device category you want tracked weekly. This is a free community signal request used to prioritize future coverage.
+  - type: input
+    id: codes
+    attributes:
+      label: FDA Product Code(s) or 21 CFR Reference
+      description: Example: OLO, HAW, K-number, or device class description
+      placeholder: e.g. JWH (21 CFR 888.3560), Knee Prosthesis
+    validations:
+      required: true
+  - type: textarea
+    id: focus
+    attributes:
+      label: What signal matters most to your team?
+      placeholder: e.g. New 510(k) predicates, MAUDE software/navigation drift, Class I recalls, or competitor surveillance
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Your Role (Optional)
+      options:
+        - Regulatory Affairs / Quality (RA/QA)
+        - R&D / Clinical Engineering
+        - MedTech Strategy / BD / Investor
+        - Consultant / Other
+    validations:
+      required: false
+  - type: input
+    id: contact
+    attributes:
+      label: Email or LinkedIn (Optional, for follow-up)
+      placeholder: name@company.com or linkedin.com/in/...
+    validations:
+      required: false

@@ -1,0 +1,19 @@
+name: Report Data Quality / Misclassification
+description: Flag an inaccurate product code match, encoding artifact, or missing official link.
+title: "[Data Bug] "
+labels: ["data-quality"]
+body:
+  - type: input
+    id: official_id
+    attributes:
+      label: Official ID (K-number, MDR, Z-number, NCT, or PMID)
+      placeholder: e.g. K261297 or MDR-50926126
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What looks wrong?
+      placeholder: Describe the misclassification, broken link, or text issue.
+    validations:
+      required: true

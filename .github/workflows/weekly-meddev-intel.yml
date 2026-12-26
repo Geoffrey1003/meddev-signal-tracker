@@ -1,0 +1,88 @@
+name: Weekly MedDev Intel Pipeline
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Backup existing history.json if present
+        run: |
+          if [ -f site/data/history.json ]; then
+            cp site/data/history.json prev_history.json
+            mkdir -p site_staging/data
+            cp site/data/history.json site_staging/data/history.json
+            echo "Backed up site/data/history.json to prev_history.json"
+          else
+            echo "No existing site/data/history.json found; starting fresh history"
+          fi
+
+      - name: Run MedDev Intel pipeline into staging directory
+        env:
+          OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
+        run: |
+          python3 run.py --output-dir site_staging --no-sync
+
+      - name: Verify INV-01 through INV-05 on staged site
+        run: |
+          if [ -f prev_history.json ]; then
+            python3 scripts/verify_invariants.py --site-dir site_staging --prev-history prev_history.json
+          else
+            python3 scripts/verify_invariants.py --site-dir site_staging
+          fi
+
+      - name: Atomically promote site_staging to site
+        run: |
+          rm -rf site_backup
+          if [ -d site ]; then
+            mv site site_backup
+          fi
+          mv site_staging site
+          rm -rf site_backup
+
+      - name: Persist updated site/data/history.json back to repository
+        run: |
+          if [ -n "$(git status --porcelain site/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add site/
+            git commit -m "chore(data): weekly MedDev Intel refresh [skip ci]"
+            git push
+          else
+            echo "No changes in site/ to commit."
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# Local tooling & secrets
+.mcp-trash/
+.env
+.env.*
+*.log
+.DS_Store
+
+# Pipeline staging/backup artifacts
+site_staging/
+site_backup/
+prev_history.json
+
+# Legacy v1 Chinese outputs (kept locally, not published to GitHub Pages)
+outputs/
