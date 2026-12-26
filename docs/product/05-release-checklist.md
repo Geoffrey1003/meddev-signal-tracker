@@ -48,8 +48,8 @@
 
 ## Gate 5 签核
 - **当前结论**：`[x] Public Launch GO（v2.0.0 已上线 GitHub Pages + Substack + Issue Form，进入 14 天验证期 2026-12-26 → 2027-01-09）`
-- **已知 P2 调优项（不阻断雏形发布）**：
-  1. `orthospinenews` 本期 `fetched=10 / accepted=0`：可在 v2.1 微调 RSS 路由规则；
-  2. `primary` 非 FDA 文献中有 2 条软组织机器人试验（`Inguinal Hernia Repair`、`Fetoscopic Repair`）命中宽泛 `"robot"` 关键词：可收紧为骨科/脊柱/颅颌面限定词；
-  3. MAUDE `unspecified_review` 占 `55.0%`（862 条），主要因厂家模板化套话（如 `Medtronic submits this report...`）或短摘要：可在 v2.1 补充临床故障词并截取有效事件句；
-  4. 上游 FDA MAUDE 原文自带少量 `¿` 编码替代字符（如 `StealthStation¿ S8`、`doesn¿t`），可在清洗阶段做常见符号规范化。
+- **已知 P2 调优项（全部已于 `2026-12-26` v2.1 完成）**：
+  1. [x] `orthospinenews` RSS 路由：补充 `orthopedics` / `orthopaedics` / `joint replacement` / `robotic-assisted` / `robot-assisted`，live 实测 **`0/10 → 4/10`** 命中；
+  2. [x] 软组织机器人试验过滤：`negative_keywords` 增补软组织术语并守卫 Class I 召回永不被过滤，精准剔除 `NCT07959783`（腹股沟疝）与 `NCT08005595`（胎儿镜），全部 57 条 Class I 完好；
+  3. [x] MAUDE `unspecified_review` 压降：扩充真实故障词（`separation` / `disassociat` / `unthread` / `loose` / `overcut` / `malposition` 等），`unspecified_review` 从 **`862 (55.0%) → 799 (51.0%)`**（`loosening_migration` `60→103`、`software_navigation` `320→331`、`mechanical_material` `272→283`）；剩余多为官方无 `mdr_text` 的 `"Event: Malfunction | Manufacturer: ..."` 或 21 CFR 803 套话，保持诚实归类；
+  4. [x] 上游 FDA `¿`/`\ufffd` 乱码清洗：新增 `intel_core.sanitize_encoding_text()` 入库清洗，`latest.json` 中异常字符从 **`343 → 0`**（如 `doesn¿t` → `doesn't`、`ELEVATE¿` → `ELEVATE`）。

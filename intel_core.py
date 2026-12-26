@@ -43,12 +43,17 @@ PRIMARY_STRONG_KEYWORDS: tuple[str, ...] = (
     "bone fixation",
     "bone plate",
     "orthopedic",
+    "orthopedics",
     "orthopaedic",
+    "orthopaedics",
     "spine",
     "spinal",
     "arthroplasty",
+    "joint replacement",
     "surgical robot",
     "robotic surgery",
+    "robotic-assisted",
+    "robot-assisted",
     "stereotaxic",
     "surgical navigation",
     "peek implant",
@@ -99,6 +104,12 @@ DEFAULT_MAUDE_RULES: list[dict[str, Any]] = [
             "stripped",
             "corrosion",
             "detach",
+            "separation",
+            "separated",
+            "disassociat",
+            "unthread",
+            "jammed",
+            "stuck",
         ],
     },
     {
@@ -214,6 +225,19 @@ _FDA_ID_TYPES = {
 }
 _MAUDE_ID_TYPES = {"maude", "mdr_report_key", "fda_event"}
 _RECALL_ID_TYPES = {"recall", "recall_number", "fda_recall"}
+
+
+def sanitize_encoding_text(val: Any) -> str:
+    """Scrub upstream FDA encoding replacement artifacts (e.g. broken ¿ and U+FFFD)."""
+    if not isinstance(val, str) or not val:
+        return "" if val is None else str(val)
+    # Restore ASCII apostrophe when broken between letters (e.g., "doesn¿t" -> "doesn't").
+    cleaned = re.sub(r"(?<=[A-Za-z])[\u00bf\ufffd](?=[A-Za-z])", "'", val)
+    # Remove remaining stray replacement chars (broken Windows-1252 ™/® markers).
+    cleaned = cleaned.replace("\u00bf", "").replace("\ufffd", "")
+    # Collapse horizontal spaces without destroying intentional newlines.
+    cleaned = re.sub(r"[ \t]{2,}", " ", cleaned).strip()
+    return cleaned
 
 
 def _normalize_product_codes(rec: dict[str, Any]) -> list[str]:
@@ -352,15 +376,15 @@ def route_and_filter_item(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str
 
     text = _extract_searchable_text(item)
 
-    # Step 1: Negative keyword guard (non-FDA 7-code items are dropped on match).
-    if not is_fda_7code:
+    recall_class = _normalize_recall_class(item.get("recall_class"))
+    is_recall = _is_recall_record(item)
+
+    # Step 1: Negative keyword guard (never drop official 7-code FDA or Class I recall items).
+    if not is_fda_7code and not (is_recall and recall_class == "Class I"):
         neg_keywords = cfg.get("negative_keywords") or []
         for neg in neg_keywords:
             if isinstance(neg, str) and _contains_keyword(text, neg):
                 return None
-
-    recall_class = _normalize_recall_class(item.get("recall_class"))
-    is_recall = _is_recall_record(item)
 
     # Step 2: Low-risk unrelated recalls (not 7-code and not Class I) are dropped.
     if is_recall and not matched_codes and recall_class != "Class I":
@@ -380,6 +404,9 @@ def route_and_filter_item(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str
         return None
 
     routed = dict(item)
+    for text_field in ("title", "summary", "narrative", "mdr_text", "applicant_or_sponsor", "reason_for_recall"):
+        if isinstance(routed.get(text_field), str):
+            routed[text_field] = sanitize_encoding_text(routed[text_field])
     routed["tab_lane"] = tab_lane
     routed["product_codes"] = item_codes
     if recall_class:

@@ -56,7 +56,18 @@
     "fluorescence probe",
     "ccrcc",
     "mirna",
-    "her2"
+    "her2",
+    "inguinal hernia",
+    "hernia repair",
+    "fetoscopic",
+    "bariatric surgery",
+    "prostatectomy",
+    "hysterectomy",
+    "colorectal",
+    "cholecystectomy",
+    "gastrectomy",
+    "urology",
+    "gynecology"
   ],
   "maude_cluster_rules": [
     {
@@ -80,7 +91,17 @@
         "disassembl",
         "structural failure",
         "screw breakage",
-        "plate breakage"
+        "plate breakage",
+        "separation",
+        "separated",
+        "disassociat",
+        "unthread",
+        "implant damage",
+        "screw damage",
+        "plate damage",
+        "jammed",
+        "stuck",
+        "burr"
       ]
     },
     {
@@ -102,7 +123,17 @@
         "firmware",
         "optical array",
         "stereotaxic",
-        "sensor error"
+        "sensor error",
+        "overcut",
+        "deviation",
+        "malposition",
+        "misplaced",
+        "image shift",
+        "error code",
+        "reboot",
+        "shutdown",
+        "communication loss",
+        "abort"
       ]
     },
     {
@@ -142,7 +173,12 @@
         "non-union",
         "nonunion",
         "displac",
-        "cage shift"
+        "cage shift",
+        "loose",
+        "back out",
+        "pull out",
+        "expel",
+        "subside"
       ]
     },
     {
@@ -180,7 +216,8 @@
         "procedural",
         "misalign",
         "mishandl",
-        "technique"
+        "technique",
+        "reposition"
       ]
     },
     {

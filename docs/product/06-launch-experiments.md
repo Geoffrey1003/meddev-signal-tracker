@@ -33,7 +33,7 @@
 
 ## 4. 运维提醒与反馈回收模板
 - **CI/CD 状态更新（`2026-12-26`）**：已由 Nyx/用户在 GitHub **Settings → Pages → Source** 从 `Deploy from a branch` 切换为 **`GitHub Actions`**（与 `.github/workflows/weekly-meddev-intel.yml` 原生对齐；下次手动 `workflow_dispatch` 或周一 `06:00 UTC` 自动跑后，将直接以 `site/` 为根发布至 `https://geoffrey1003.github.io/meddev-signal-tracker/`）。
-- **排队项 A（v2.1 P2 数据清洗调优，未开始）**：`orthospinenews` 0/10 路由、收紧 `"robot"` 排除软组织试验、压低 MAUDE `unspecified_review` 55% 占比、入库前清洗 `¿` 字符。
+- **已完成项 A（v2.1 P2 数据清洗调优，`2026-12-26`）**：`orthospinenews` live 命中 `0/10 → 4/10`、剔除 2 条软组织试验（保留全部 57 条 Class I）、MAUDE `unspecified_review` `55.0% → 51.0%`（`loosening_migration` `60 → 103`、`software_navigation` `320 → 331`、`mechanical_material` `272 → 283`）、FDA `¿`/`\ufffd` 乱码 `343 → 0`。单测 `9/9 OK`、`INVARIANTS_OK`。
 - **反馈回收区（发布后按周填写）**：
   - D0 观察：Reddit 自动过滤器拦截多外链直发帖，后续社区分发优先纯文本洞察 + 低外链口径。
   - 高频新痛点 / 同行点名想追的产品代码：

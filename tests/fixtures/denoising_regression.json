@@ -184,6 +184,36 @@
       "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=211199",
       "summary": "Non-sterile adhesive bandage carton barcode misprint with negligible clinical risk.",
       "match_keywords": ["adhesive bandage outer carton barcode misprint"]
+    },
+    {
+      "official_id": "NCT07959783",
+      "id_type": "nct",
+      "source": "clinicaltrials_v2",
+      "product_codes": [],
+      "title": "Robotic Telesurgery Between Aabenraa and Nuuk for Inguinal Hernia Repair",
+      "applicant_or_sponsor": "Hospital Sønderjylland",
+      "event_date": "2026-12-10",
+      "recall_class": "",
+      "maude_cluster": "",
+      "predicate_hint": "",
+      "url": "https://clinicaltrials.gov/study/NCT07959783",
+      "summary": "Feasibility study of soft-tissue robotic telesurgery for inguinal hernia repair.",
+      "match_keywords": ["inguinal hernia repair"]
+    },
+    {
+      "official_id": "NCT08005595",
+      "id_type": "nct",
+      "source": "clinicaltrials_v2",
+      "product_codes": [],
+      "title": "Robotic-Assisted Fetoscopic Repair of Myelomeningocele: A Feasibility Study",
+      "applicant_or_sponsor": "Children's Medical Center",
+      "event_date": "2026-12-09",
+      "recall_class": "",
+      "maude_cluster": "",
+      "predicate_hint": "",
+      "url": "https://clinicaltrials.gov/study/NCT08005595",
+      "summary": "Feasibility study of robotic-assisted fetoscopic repair in prenatal surgery.",
+      "match_keywords": ["fetoscopic repair"]
     }
   ],
   "invalid_samples": [

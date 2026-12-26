@@ -428,6 +428,77 @@ class TestMedDevIntelPipeline(unittest.TestCase):
             self.assertIn(ev, html_out, f"Missing telemetry event {ev} in rendered HTML")
         self.assertNotIn("OEO", html_out)
 
+    # ---- v2.1 P2 tuning: encoding cleanup, orthospinenews routing, expanded MAUDE rules ----
+    def test_v21_p2_encoding_cleanup_and_routing_tuning(self) -> None:
+        self.assertEqual(
+            intel_core.sanitize_encoding_text("SOLERA® VOYAGER\u00bf Spinal  System — doesn\u00bft fail\ufffd"),
+            "SOLERA® VOYAGER Spinal System — doesn't fail",
+        )
+        rss_sample = {
+            "official_id": "RSS-ORTHO1",
+            "id_type": "rss",
+            "source": "orthospinenews",
+            "product_codes": [],
+            "title": "What's next in orthopaedics? AAOS spotlights five trends to watch in 2027",
+            "url": "https://orthospinenews.com/2026/12/22/whats-next-in-orthopaedics/",
+            "summary": "Robotic-assisted joint replacement outlook.",
+        }
+        routed = intel_core.route_and_filter_item(rss_sample, self.cfg)
+        self.assertIsNotNone(routed)
+        assert routed is not None
+        self.assertEqual(routed["tab_lane"], "primary")
+
+        cluster_key = intel_core.classify_maude_narrative(
+            "During adjusting the rod, separation of the screw from the tulip head of a pedicle screw occurred.",
+            self.cfg,
+        )
+        self.assertEqual(cluster_key, "mechanical_material")
+
+        routed_enc = intel_core.route_and_filter_item(
+            {
+                "official_id": "MDR-9990001",
+                "id_type": "mdr_report_key",
+                "source": "openfda_event",
+                "product_codes": ["NKB"],
+                "title": "ELEVATE\u00bf Spinal System",
+                "summary": "It doesn\u00bft lock properly due to screw separation.",
+                "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=9990001",
+            },
+            self.cfg,
+        )
+        self.assertIsNotNone(routed_enc)
+        assert routed_enc is not None
+        self.assertNotIn("\u00bf", routed_enc["title"])
+        self.assertIn("doesn't", routed_enc["summary"])
+        self.assertEqual(routed_enc["maude_cluster"], "mechanical_material")
+
+        # Class I recall with "bariatric" must never be dropped by soft-tissue negative keywords
+        bariatric_c1 = intel_core.route_and_filter_item(
+            {
+                "official_id": "Z-0480-2027",
+                "id_type": "recall_number",
+                "source": "openfda_recall",
+                "product_codes": [],
+                "recall_class": "Class I",
+                "title": "Class I Recall: Medline Brand bariatric beds",
+                "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=99999",
+                "summary": "Severe entrapment risk.",
+            },
+            self.cfg,
+        )
+        self.assertIsNotNone(bariatric_c1)
+        assert bariatric_c1 is not None
+        self.assertEqual(bariatric_c1["tab_lane"], "secondary")
+
+        # Damaged packaging must route to packaging_sterility, not mechanical_material
+        self.assertEqual(
+            intel_core.classify_maude_narrative(
+                "Sterile barrier damaged packaging seal breach observed before surgery.",
+                self.cfg,
+            ),
+            "packaging_sterility",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
