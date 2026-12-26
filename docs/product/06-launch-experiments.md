@@ -10,10 +10,10 @@
 - **免费订阅 (`newsletter_url`)**：https://meddevsignal.substack.com
 - **定制询盘 (`inquiry_url`)**：https://github.com/Geoffrey1003/meddev-signal-tracker/issues/new?template=custom-code-request.yml
 - **一句话卖点**：*Free, zero-login weekly FDA 510(k), MAUDE failure-mode & Class I signal tracker across 7 verified ortho, spine & surgical robotics codes — direct official links + UTF-8-SIG audit CSV.*
-- **目标渠道与首周素材**（可直接复制发布稿见 [week1-social-posts.md](../launch/week1-social-posts.md)）：
-  - **LinkedIn**（主阵地）：配 `1440×900` 暖白桌面看板截图 + MAUDE 20.4% 导航软件漂移数据拆解，评论区放公开站与 Substack 链接。
-  - **Reddit**（`r/MedicalDevices`、`r/RegulatoryAffairs`）：纯数据拆解帖（无硬广），文末自然邀请同行反馈想加追的 FDA Product Code。
-  - **X / Twitter**：4 条精简 thread（概览数字 → 3 条近期 510(k) → MAUDE 分布 → 公开站）。
+- **目标渠道与首周实发记录（`2026-12-26`，D0 已启动）**（发布成稿见 [week1-social-posts.md](../launch/week1-social-posts.md)）：
+  - **LinkedIn**（主阵地）：✅ **已发布** — https://www.linkedin.com/feed/update/urn:li:activity:7542461693545566208/
+  - **X / Twitter**：✅ **已发布** — https://x.com/Geoffrey999A/status/2136687038200270989
+  - **Reddit**（`r/MedicalDevices`、`r/RegulatoryAffairs`）：⚠️ **被自动过滤器删除**（常见原因：新号/外链密度/直贴 Substack+GitHub 链接）——**下轮对策**：改发纯文字数据拆解 + 表格，不放多条外链，仅在评论区应问补充追踪器链接或先私信版主确认规则。
 
 ## 2. 上线数据基线（`2026-12-26` 起算，14 天目标线）
 | 漏斗环节 | 指标定义 | 基线数据（D0） | 14 天目标值 | 实际记录 |
@@ -27,15 +27,17 @@
 ## 3. 增长与留存实验（14 天首轮 3 个实验）
 | 实验编号 | 假设 | 改动方案 | 成功阈值与周期 | 实际结果与决策 |
 |---|---|---|---|---|
-| **EXP-1** | 若用 **「1,567 条 MAUDE 中 20.4% 为软件/导航漂移」** 数据钩子开头，比普通产品上新介绍获得更高互动与点击 | LinkedIn 与 Reddit 分别发数据拆解帖（带官方 K/MDR 编号与直链） | D7 互动率 ≥ 3% 且带来 ≥ 10 次留邮/收藏 | 进行中（`2026-12-26` 起） |
+| **EXP-1** | 若用 **「1,567 条 MAUDE 中 20.4% 为软件/导航漂移」** 数据钩子开头，比普通产品上新介绍获得更高互动与点击 | LinkedIn 与 X 已实发数据拆解帖；Reddit 首帖被过滤待改版重发 | D7 互动率 ≥ 3% 且带来 ≥ 10 次留邮/收藏 | 🔄 进行中（`2026-12-26` 起，X/LinkedIn 已发） |
 | **EXP-2** | 若把 **「免费加追你的 FDA Product Code」** 作为软 CTA 放进帖尾与右抽屉，可自然筛选出高付费意愿的真实 RA/QA 需求 | 引导至 GitHub Issue Form（`custom-code-request.yml`），记录提问角色与产品代码 | 14 天内收到 ≥ 3 条真实产品代码请求或私信 | 进行中（`2026-12-26` 起） |
 | **EXP-3** | 若提供 **开箱即用 `UTF-8-SIG` 审计 CSV + 零登录直达**，可降低医疗器械从业者收藏门槛 | 在帖子中明确强调 "No login wall, one-click Excel-safe CSV export" | 至少 1 条 Reddit/LinkedIn 评论正面提及 CSV 或免登录便利性 | 进行中（`2026-12-26` 起） |
 
 ## 4. 运维提醒与反馈回收模板
-- **CI/CD 1 分钟核查**：当前 GitHub Pages 为 branch-deploy（`main` 根目录 `index.html` → `./site/`），而 `.github/workflows/weekly-meddev-intel.yml` 末尾含 `deploy-pages@v4`。周一 `06:00 UTC` 自动跑之前，可在 **Settings → Pages → Source** 切换为 **GitHub Actions**（推荐，URL 更干净且原生匹配 workflow），或删除 `deploy-pages` 3 步维持 branch-deploy。
+- **CI/CD 状态更新（`2026-12-26`）**：已由 Nyx/用户在 GitHub **Settings → Pages → Source** 从 `Deploy from a branch` 切换为 **`GitHub Actions`**（与 `.github/workflows/weekly-meddev-intel.yml` 原生对齐；下次手动 `workflow_dispatch` 或周一 `06:00 UTC` 自动跑后，将直接以 `site/` 为根发布至 `https://geoffrey1003.github.io/meddev-signal-tracker/`）。
+- **排队项 A（v2.1 P2 数据清洗调优，未开始）**：`orthospinenews` 0/10 路由、收紧 `"robot"` 排除软组织试验、压低 MAUDE `unspecified_review` 55% 占比、入库前清洗 `¿` 字符。
 - **反馈回收区（发布后按周填写）**：
+  - D0 观察：Reddit 自动过滤器拦截多外链直发帖，后续社区分发优先纯文本洞察 + 低外链口径。
   - 高频新痛点 / 同行点名想追的产品代码：
-  - 下轮回写 `01-market-research.md` 与 `sources.json`（含 P2 调优：`orthospinenews` 路由、收紧 `"robot"` 排除软组织试验、降低 MAUDE `unspecified_review` 55% 占比、清洗 `¿` 字符）：
+  - 下轮回写 `01-market-research.md` 与 `sources.json`：
 
 ## Gate 6 自检清单
 - [x] 已记录 D0 基线与 14 天北极星目标（`≥30` 留邮/收藏 + `≥3` 同行询盘）

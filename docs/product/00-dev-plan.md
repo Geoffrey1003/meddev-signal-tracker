@@ -46,7 +46,7 @@
 | **`T-14`** | M3 / 阶段 4 | 编写离线 Fixture 单元测试、契约测试与 `INV-01`~`INV-05` 属性/回归测试套件（覆盖 `DV-01`~`DV-10`），同步更新 `04-design-and-tech-spec.md` | `DV-01`~`DV-10`, `INV-01`~`INV-05` | 全域 | Gemini Web + Antigravity | `T-06`~`T-13` | 本地测试全绿并附命令输出实证，Gate 4 自检通过 | ✅ 已完成（8/8 OK） |
 | **`T-15`** | M4 / 阶段 5 | 执行端到端 live 回归验证（桌面+窄视口截图、CSV 校验、7 码 510(k)/MAUDE 原文抽检、修复健康表字段不匹配）+ **完成 Google Stitch 出图并拍板锁定 Concept B+C 混血版 UI** | `DV-01`~`DV-10`, `INV-01`~`INV-05` | 全域 | Antigravity + 浏览器 QA | `T-14` | 无 P0/P1 缺陷，官方溯源率 = 100%，附命令/日志/截图实证 | ✅ 已完成（B+C UI 锁定 + 1,756 条 live 全过） |
 | **`T-16`** | M4 / 阶段 5 | 公开上线：建 GitHub 仓 `Geoffrey1003/meddev-signal-tracker`、开 Pages、建 Substack `meddevsignal`、配 Issue 询盘表单、回填 `sources.json` `cta_config`、加根目录 `index.html` 跳转并 `git push` | `DV-01`~`DV-10`, `UN-09`, `UN-10` | 全域 | 用户 + Nyx + Antigravity | `T-15` | 公开站 `HTTP/2 200`，双钩子 CTA 可达，Gate 5 签核通过 | ✅ 已完成（2026-12-26） |
-| **`T-17`** | M5 / 阶段 6 | 更新 `06-launch-experiments.md`，连续 2 周在 LinkedIn / Reddit（`r/MedicalDevices`, `r/RegulatoryAffairs`）/ X 发布英文数据拆解帖引流，追踪留邮/收藏与私信询盘 | `VAL-01`~`VAL-10` | 增长闭环 | 用户 + Antigravity | `T-16` | 至少发布 2 篇带官方编号的数据拆解帖，真实记录漏斗与同行反馈 | 🔄 待发首帖 |
+| **`T-17`** | M5 / 阶段 6 | 更新 `06-launch-experiments.md`，连续 2 周在 LinkedIn / Reddit（`r/MedicalDevices`, `r/RegulatoryAffairs`）/ X 发布英文数据拆解帖引流，追踪留邮/收藏与私信询盘 | `VAL-01`~`VAL-10` | 增长闭环 | 用户 + Nyx + Antigravity | `T-16` | 至少发布 2 篇带官方编号的数据拆解帖，真实记录漏斗与同行反馈 | 🔄 进行中（W1：X/LinkedIn 已发，Reddit 被过滤待改版） |
 | **`T-18`** | M5 / 阶段 6 | 14 天验证线复盘：核验是否达成 `≥30` 留邮/收藏 + `≥3` 条真实海外同行私信/定制询盘，归纳后端高客单服务需求并回写新痛点至 `01-market-research.md` 与 DTM | `MR-xx`, `VAL-01`~`VAL-10` | 全域 | 用户 + Antigravity | `T-17` | 输出基于真实数据的复盘与后端服务切入结论，Gate 6 签核通过 | ⬜ 未开始 |
 
 ---
