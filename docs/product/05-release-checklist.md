@@ -4,11 +4,14 @@
 > **实证日期**：2026-12-26 | **数据快照**：`2026 W52 (2026-12-25)`（`mode=live`，`7/7` 源健康，共 **1,756 条**有效情报）
 
 ## 1. 发布信息
-- **版本号 / Tag**：`v2.0.0-rc2`（**Concept B+C 混血版 UI 已锁定**，可本地预览与对外演示）
-- **目标环境与平台**：Web 纯静态公开站（桌面 `≥1220px` 三栏常驻 + 移动端 `390px` 抽屉适配），`$0/月` 托管（GitHub Pages / Cloudflare Pages）
+- **版本号 / Tag**：`v2.0.0`（**Concept B+C 混血版 UI 已锁定并正式公开上线**）
+- **目标环境与平台**：GitHub Pages 公开纯静态站（`\$0/月` 托管）
+- **公开仓库**：https://github.com/Geoffrey1003/meddev-signal-tracker
+- **公开站点**：https://geoffrey1003.github.io/meddev-signal-tracker/ （根目录 `index.html` 跳转至 `./site/`；直连 https://geoffrey1003.github.io/meddev-signal-tracker/site/ ）
+- **订阅 CTA (`newsletter_url`)**：https://meddevsignal.substack.com
+- **定制询盘 CTA (`inquiry_url`)**：https://github.com/Geoffrey1003/meddev-signal-tracker/issues/new?template=custom-code-request.yml
 - **产物规格**：`site/index.html` ≈ `1.51 MB`（零外部 CDN/字体/JS 依赖，零 `OEO`）
-- **发布策略**：本地 live 雏形 + B+C UI 验收已通过 → 待初始化 Git 仓库、配置双钩子 CTA URL 并推送至 GitHub Pages
-- **当前预览地址**：`http://127.0.0.1:8765/`（或直接双击打开 `site/index.html`）
+- **发布策略**：已推送 `main` 并上线 Pages，进入 14 天市场验证实验（`2026-12-26 → 2027-01-09`）
 
 ## 2. 质量与测试门禁（均附实证）
 - [x] **单元测试与构建检查全绿**：`python3 -m unittest discover -s tests -v` → **`Ran 8 tests in 0.272s — OK`**
@@ -30,13 +33,13 @@
   - 0 控制台报错、0 失败请求、移动端 `390 <= 390` 零横向溢出、移动端仅保留顶部 1 个 `Subscribe` 按钮
   - T 型双轨切换联动（`All 1,756` / `Primary 1,696` / `Secondary 60`）、`Top Active Applicants` 点击筛选（`271` 条）、7 列排序（`Applicant ▴` 重排）、右抽屉纯英文 `Source`（`openFDA 510(k)`）、`Source Health` 8 列在中心栏完整显示无裁切
 - [x] **代码审查修复项**：修复 `.github/workflows/weekly-meddev-intel.yml` 缺失 `contents: write` 与 `site/data/history.json` 自动回写提交步骤
-- [ ] **GitHub 远端首次实跑验证**：项目目录尚未 `git init` / 关联远端 GitHub 仓库（本机未装 `gh` CLI），需用户在 GitHub 建仓推送后开启 Pages 并手动触发 `workflow_dispatch`
+- [x] **GitHub 公开仓与 Pages 上线**：`https://github.com/Geoffrey1003/meddev-signal-tracker` 已推送（SSH 免凭证），`https://geoffrey1003.github.io/meddev-signal-tracker/site/` 实测 `HTTP/2 200`，根目录 `index.html` 已添加跳转到 `./site/`；注：若保持 branch-deploy 模式，可留意 `.github/workflows/weekly-meddev-intel.yml` 末尾 `deploy-pages` 步骤（或将 Settings → Pages → Source 切到 GitHub Actions）
 
 ## 3. 安全、隐私与生产配置
 - [x] 零硬编码密钥、零用户登录墙、零数据库、零自建支付回调
 - [x] `site_renderer.py` 对内嵌 JSON 执行 `</` -> `<\/` 转义，动态文本经 `escapeHtml()`，外链仅放行 `http(s)://`
 - [x] 英文合规免责声明已置于页脚（Non-FDA official disclaimer, informational only）
-- [ ] **待用户配置**：在 `sources.json` `cta_config` 填入真实 `newsletter_url`（Substack/Beehiiv）与 `inquiry_url`（LinkedIn/Tally/Email）；可选在 GitHub Secrets 配置免费 `OPENFDA_API_KEY` 提升限流配额
+- [x] **真实 CTA 已回填**：`sources.json` `cta_config` 与 `site/data/latest.json` 已写入 `newsletter_url=https://meddevsignal.substack.com`（`HTTP/2 200`）与 `inquiry_url=https://github.com/Geoffrey1003/meddev-signal-tracker/issues/new?template=custom-code-request.yml`（`HTTP/2 302`），并重渲染 `site/index.html`；可选在 GitHub Secrets 配置免费 `OPENFDA_API_KEY` 提升限流配额
 
 ## 4. 监控、埋点与回滚预案
 - [x] 6 项无 Cookie 轻量埋点钩子已就绪（`tab_switch`、`filter_apply`、`official_link_click`、`csv_export`、`newsletter_cta_click`、`custom_inquiry_cta_click`）
@@ -44,7 +47,7 @@
 - [x] **回滚步骤**：GitHub Actions 仅在 `run.py` 与 `verify_invariants.py` 双 0 退出码时才替换 `site/` 并提交；若需人工回滚，在仓库执行 `git revert HEAD && git push` 或在 GitHub Pages 重新部署上一个成功 run
 
 ## Gate 5 签核
-- **当前结论**：`[x] GO（本地 live 雏形就绪，可直接演示与发样板）` / `[ ] Public Launch GO（待 GitHub 建仓部署 + 填入 CTA 真实链接）`
+- **当前结论**：`[x] Public Launch GO（v2.0.0 已上线 GitHub Pages + Substack + Issue Form，进入 14 天验证期 2026-12-26 → 2027-01-09）`
 - **已知 P2 调优项（不阻断雏形发布）**：
   1. `orthospinenews` 本期 `fetched=10 / accepted=0`：可在 v2.1 微调 RSS 路由规则；
   2. `primary` 非 FDA 文献中有 2 条软组织机器人试验（`Inguinal Hernia Repair`、`Fetoscopic Repair`）命中宽泛 `"robot"` 关键词：可收紧为骨科/脊柱/颅颌面限定词；

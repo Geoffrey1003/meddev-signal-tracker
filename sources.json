@@ -191,8 +191,8 @@
   ],
   "cta_config": {
     "site_title": "Ortho & Robotics FDA Signal Tracker",
-    "newsletter_url": "",
-    "inquiry_url": "",
+    "newsletter_url": "https://meddevsignal.substack.com",
+    "inquiry_url": "https://github.com/Geoffrey1003/meddev-signal-tracker/issues/new?template=custom-code-request.yml",
     "author_name": "MedDev Signal Lab",
     "author_linkedin": ""
   },
@@ -203,7 +203,9 @@
       "type": "pubmed",
       "enabled": true,
       "days": 14,
-      "fallbackDays": [30],
+      "fallbackDays": [
+        30
+      ],
       "limit": 35,
       "query": "(\"cranial implant\" OR \"craniofacial implant\" OR \"patient-specific implant\" OR \"3d printed implant\" OR \"orthopedic implant\" OR \"spine implant\" OR \"PEEK implant\" OR \"surgical robot\" OR \"image-guided surgery\" OR \"stereotaxic navigation\" OR \"pedicle screw\" OR \"interbody fusion\")"
     },
@@ -213,7 +215,9 @@
       "type": "openfda_510k",
       "enabled": true,
       "days": 180,
-      "fallbackDays": [365],
+      "fallbackDays": [
+        365
+      ],
       "limit": 100
     },
     {
@@ -223,7 +227,9 @@
       "enabled": true,
       "days": 90,
       "sliceDays": 15,
-      "fallbackDays": [180],
+      "fallbackDays": [
+        180
+      ],
       "limit": 100
     },
     {
@@ -232,7 +238,9 @@
       "type": "openfda_recall",
       "enabled": true,
       "days": 60,
-      "fallbackDays": [90],
+      "fallbackDays": [
+        90
+      ],
       "limit": 100
     },
     {
@@ -241,7 +249,9 @@
       "type": "clinicaltrials_v2",
       "enabled": true,
       "days": 30,
-      "fallbackDays": [60],
+      "fallbackDays": [
+        60
+      ],
       "limit": 25,
       "query": "(\"orthopedic implant\" OR \"spine implant\" OR \"cranial implant\" OR \"surgical robot\" OR \"pedicle screw\" OR \"interbody fusion\")"
     },
@@ -270,52 +280,143 @@
     {
       "name": "骨科/颅颌面",
       "keywords": [
-        "bone", "plate", "screw", "spine", "spinal", "knee", "hip", "implant", "graft",
-        "scaffold", "cage", "cranial", "craniofacial", "cranioplasty", "osteotomy", "fracture",
-        "arthroplasty", "vertebr", "pedicle", "interbody", "meniscus", "shoulder", "ankle",
-        "peek", "cervical", "lumbar", "thoracolumbosacral", "orthopaedic", "orthopedic",
-        "骨科", "颅颌面", "植入", "颈椎", "脊柱"
+        "bone",
+        "plate",
+        "screw",
+        "spine",
+        "spinal",
+        "knee",
+        "hip",
+        "implant",
+        "graft",
+        "scaffold",
+        "cage",
+        "cranial",
+        "craniofacial",
+        "cranioplasty",
+        "osteotomy",
+        "fracture",
+        "arthroplasty",
+        "vertebr",
+        "pedicle",
+        "interbody",
+        "meniscus",
+        "shoulder",
+        "ankle",
+        "peek",
+        "cervical",
+        "lumbar",
+        "thoracolumbosacral",
+        "orthopaedic",
+        "orthopedic",
+        "骨科",
+        "颅颌面",
+        "植入",
+        "颈椎",
+        "脊柱"
       ]
     },
     {
       "name": "手术机器人",
       "keywords": [
-        "robot", "robotic", "spatial surgery", "navigation", "stereotaxic", "tessa",
-        "mako", "mazor", "excelsius", "rosa", "velys", "机器人", "导航"
+        "robot",
+        "robotic",
+        "spatial surgery",
+        "navigation",
+        "stereotaxic",
+        "tessa",
+        "mako",
+        "mazor",
+        "excelsius",
+        "rosa",
+        "velys",
+        "机器人",
+        "导航"
       ]
     },
     {
       "name": "心血管",
       "keywords": [
-        "cardiac", "cardio", "heart", "pacemaker", "stent", "valve", "vascular", "mitral",
-        "tricuspid", "atrial", "aortic", "pulmonary", "occluder", "renal denervation", "心血管"
+        "cardiac",
+        "cardio",
+        "heart",
+        "pacemaker",
+        "stent",
+        "valve",
+        "vascular",
+        "mitral",
+        "tricuspid",
+        "atrial",
+        "aortic",
+        "pulmonary",
+        "occluder",
+        "renal denervation",
+        "心血管"
       ]
     },
     {
       "name": "影像/软件/AI",
       "keywords": [
-        "imaging", "planning", "software", "ai ", " ai", "artificial intelligence",
-        "ultrasound", "mri", "ct ", "x-ray", "radiology", "algorithm", "machine learning"
+        "imaging",
+        "planning",
+        "software",
+        "ai ",
+        " ai",
+        "artificial intelligence",
+        "ultrasound",
+        "mri",
+        "ct ",
+        "x-ray",
+        "radiology",
+        "algorithm",
+        "machine learning"
       ]
     },
     {
       "name": "IVD/诊断",
       "keywords": [
-        "assay", "diagnostic", "antibody", "pcr", "sequencing", "biomarker", "test kit",
-        "point-of-care", "multicancer", "liquid biopsy", "ivd", "cytology"
+        "assay",
+        "diagnostic",
+        "antibody",
+        "pcr",
+        "sequencing",
+        "biomarker",
+        "test kit",
+        "point-of-care",
+        "multicancer",
+        "liquid biopsy",
+        "ivd",
+        "cytology"
       ]
     },
     {
       "name": "神经/介入",
       "keywords": [
-        "neuro", "brain", "cerebro", "stroke", "epilepsy", "interventional", "neuromodulation"
+        "neuro",
+        "brain",
+        "cerebro",
+        "stroke",
+        "epilepsy",
+        "interventional",
+        "neuromodulation"
       ]
     },
     {
       "name": "给药/耗材",
       "keywords": [
-        "catheter", "syringe", "infusion", "insulin", "dressing", "suture", "needle",
-        "wound", "orthodontic", "dental", "cgm", "lancet", "glove"
+        "catheter",
+        "syringe",
+        "infusion",
+        "insulin",
+        "dressing",
+        "suture",
+        "needle",
+        "wound",
+        "orthodontic",
+        "dental",
+        "cgm",
+        "lancet",
+        "glove"
       ]
     }
   ],
@@ -330,13 +431,88 @@
       "pubmed": 3.0
     },
     "boost_keywords": [
-      {"keywords": ["class i", "class 1", "death", "serious injury"], "bonus": 0.9},
-      {"keywords": ["fda", "510(k)", "approval", "clearance", "breakthrough", "de novo", "pma", "nmpa", "获批"], "bonus": 0.65},
-      {"keywords": ["cranioplasty", "pedicle screw", "interbody", "patient-specific", "3d print", "peek", "custom", "定制"], "bonus": 0.7},
-      {"keywords": ["robot", "robotic", "stereotaxic", "navigation", "spatial surgery", "autonomous"], "bonus": 0.65},
-      {"keywords": ["pivotal", "ide", "randomized", "clinical trial", "first us", "launch"], "bonus": 0.35},
-      {"keywords": ["recall", "warning", "adverse", "malfunction", "drift", "fracture", "subsidence"], "bonus": 0.45},
-      {"keywords": ["acquire", "acquisition", "raises", "financing", "million", "billion", "medicare"], "bonus": 0.3}
+      {
+        "keywords": [
+          "class i",
+          "class 1",
+          "death",
+          "serious injury"
+        ],
+        "bonus": 0.9
+      },
+      {
+        "keywords": [
+          "fda",
+          "510(k)",
+          "approval",
+          "clearance",
+          "breakthrough",
+          "de novo",
+          "pma",
+          "nmpa",
+          "获批"
+        ],
+        "bonus": 0.65
+      },
+      {
+        "keywords": [
+          "cranioplasty",
+          "pedicle screw",
+          "interbody",
+          "patient-specific",
+          "3d print",
+          "peek",
+          "custom",
+          "定制"
+        ],
+        "bonus": 0.7
+      },
+      {
+        "keywords": [
+          "robot",
+          "robotic",
+          "stereotaxic",
+          "navigation",
+          "spatial surgery",
+          "autonomous"
+        ],
+        "bonus": 0.65
+      },
+      {
+        "keywords": [
+          "pivotal",
+          "ide",
+          "randomized",
+          "clinical trial",
+          "first us",
+          "launch"
+        ],
+        "bonus": 0.35
+      },
+      {
+        "keywords": [
+          "recall",
+          "warning",
+          "adverse",
+          "malfunction",
+          "drift",
+          "fracture",
+          "subsidence"
+        ],
+        "bonus": 0.45
+      },
+      {
+        "keywords": [
+          "acquire",
+          "acquisition",
+          "raises",
+          "financing",
+          "million",
+          "billion",
+          "medicare"
+        ],
+        "bonus": 0.3
+      }
     ],
     "category_bonus": {
       "骨科/颅颌面": 0.65,

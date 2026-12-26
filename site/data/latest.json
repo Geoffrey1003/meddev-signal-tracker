@@ -69,8 +69,8 @@
   },
   "cta_config": {
     "site_title": "Ortho & Robotics FDA Signal Tracker",
-    "newsletter_url": "",
-    "inquiry_url": "",
+    "newsletter_url": "https://meddevsignal.substack.com",
+    "inquiry_url": "https://github.com/Geoffrey1003/meddev-signal-tracker/issues/new?template=custom-code-request.yml",
     "author_name": "MedDev Signal Lab",
     "author_linkedin": ""
   },

@@ -16,8 +16,8 @@
 | **M1** | 阶段 2：问题定义与需求过滤 | 完成 `/grill-me` Q1–Q8 拍板，冻结 Innolitics 钩子模式、T 型 7 码范围（`UN-01~10`）与 Non-Goals | `02-jtbd-and-scope.md`、`02b-design-traceability-matrix.md`、`00-dev-plan.md`、`WORKFLOW.md` | **Gate 2**：Q1–Q8 落盘 + Top 3 风险假设 + MVP `UN-01~10` & Non-Goals 签字 + DTM 就绪 | ✅ **已通过** |
 | **M2** | 阶段 3：产品设计与规格输入 | 将 `UN-01~10` 冻结为可测 `DI-01~10`、纯静态架构、7 码采集/聚类模型、UI 规格与 OpenSpec 提案 | `03-prd.md`、`04-design-and-tech-spec.md`、`openspec/changes/v2-ortho-fda-public-hub/proposal.md` | **Gate 3**：Given/When/Then 验收标准 + 异常/空状态 + `$0/月` 静态架构与 `INV-01~05` 无阻塞 + DTM `DI` 冻结 | ✅ **已通过** |
 | **M3** | 阶段 4：原型与开发实现 | 基于 v1 底座增量实现 7 码 510(k)/MAUDE、T 型双栏英文公开站、增量归档、`UTF-8-SIG` CSV、GitHub Actions 周更与双钩子 CTA | 升级后的 `run.py` / `sources.json` / `intel_core.py` / `site_renderer.py` / `.github/workflows/weekly-meddev-intel.yml` / `scripts/verify_invariants.py` / `tests/` | **Gate 4**：Happy Path 与关键异常端到端跑通 + 单测与 `INV-01~05` 全绿 + 与 PRD/DTM 一致 | ✅ **已通过** |
-| **M4** | 阶段 5：测试、审查与上线 | 执行全部 `DV-01~10` 验证、代码审查、旧版保护演练与 GitHub Pages/Cloudflare Pages 公开上线 | `05-release-checklist.md`、公开英文情报站、双钩子 CTA 配置 | **Gate 5**：E2E 与人工抽检无 P0/P1 + 安全/配置核对 + 回滚就绪 + OpenSpec 归档 | 🟡 **雏形 GO**（本地 live + 双视口 QA 全过，待 GitHub 建仓与填 CTA） |
-| **M5** | 阶段 6：市场验证与增长运营 | 每周发布 LinkedIn/Reddit/X 数据拆解帖引流，回收 14 天真实访客留邮/收藏与海外同行私信询盘（`VAL-01~10`） | `06-launch-experiments.md`、14 天实验复盘与私信需求归纳、回写 `01-market-research.md` | **Gate 6**：检验 14 天验证线（`≥30` 留邮/收藏 + `≥3` 同行私信/询盘）+ 反推后端服务方向并回写新痛点 | ⬜ 待 M4 上线 |
+| **M4** | 阶段 5：测试、审查与上线 | 执行全部 `DV-01~10` 验证、代码审查、旧版保护演练与 GitHub Pages/Cloudflare Pages 公开上线 | `05-release-checklist.md`、公开英文情报站、双钩子 CTA 配置 | **Gate 5**：E2E 与人工抽检无 P0/P1 + 安全/配置核对 + 回滚就绪 + OpenSpec 归档 | ✅ **已通过**（Public Launch GO） |
+| **M5** | 阶段 6：市场验证与增长运营 | 每周发布 LinkedIn/Reddit/X 数据拆解帖引流，回收 14 天真实访客留邮/收藏与海外同行私信询盘（`VAL-01~10`） | `06-launch-experiments.md`、14 天实验复盘与私信需求归纳、回写 `01-market-research.md` | **Gate 6**：检验 14 天验证线（`≥30` 留邮/收藏 + `≥3` 同行私信/询盘）+ 反推后端服务方向并回写新痛点 | 🔄 **进行中**（2026-12-26 → 2027-01-09） |
 
 ---
 
@@ -45,8 +45,8 @@
 | **`T-13`** | M3 / 阶段 4 | 运维底座：编写 `.github/workflows/weekly-meddev-intel.yml` 自动周更与 GitHub Pages / Cloudflare Pages 纯静态部署流水线（`$0/月`），内置失败拦截保护线上旧版 | `UN-09`, `DI-09`, `DO-09`, `INV-05` | 运维底座 | Gemini Web + Antigravity | `T-12` | Workflow 校验通过，构建失败时中止发布且不覆盖线上旧版 | ✅ 已完成（远端实跑转 T-15） |
 | **`T-14`** | M3 / 阶段 4 | 编写离线 Fixture 单元测试、契约测试与 `INV-01`~`INV-05` 属性/回归测试套件（覆盖 `DV-01`~`DV-10`），同步更新 `04-design-and-tech-spec.md` | `DV-01`~`DV-10`, `INV-01`~`INV-05` | 全域 | Gemini Web + Antigravity | `T-06`~`T-13` | 本地测试全绿并附命令输出实证，Gate 4 自检通过 | ✅ 已完成（8/8 OK） |
 | **`T-15`** | M4 / 阶段 5 | 执行端到端 live 回归验证（桌面+窄视口截图、CSV 校验、7 码 510(k)/MAUDE 原文抽检、修复健康表字段不匹配）+ **完成 Google Stitch 出图并拍板锁定 Concept B+C 混血版 UI** | `DV-01`~`DV-10`, `INV-01`~`INV-05` | 全域 | Antigravity + 浏览器 QA | `T-14` | 无 P0/P1 缺陷，官方溯源率 = 100%，附命令/日志/截图实证 | ✅ 已完成（B+C UI 锁定 + 1,756 条 live 全过） |
-| **`T-16`** | M4 / 阶段 5 | 代码审查（已修 workflow 回写 `history.json`）、安全/配置核对、更新 `05-release-checklist.md`；**待用户建 GitHub 仓、填双钩子 CTA 并开启 Pages 正式上线** | `DV-01`~`DV-10`, `UN-09`, `UN-10` | 全域 | Antigravity + 用户 | `T-15` | 零硬编码密钥，公开站可访问，双钩子 CTA 可达，Gate 5 签核通过 | 🔄 待用户建仓与填 CTA |
-| **`T-17`** | M5 / 阶段 6 | 更新 `06-launch-experiments.md`，连续 2 周在 LinkedIn / Reddit（`r/MedicalDevices`, `r/RegulatoryAffairs`）/ X 发布英文数据拆解帖引流，追踪留邮/收藏与私信询盘 | `VAL-01`~`VAL-10` | 增长闭环 | 用户 + Antigravity | `T-16` | 至少发布 2 篇带官方编号的数据拆解帖，真实记录漏斗与同行反馈 | ⬜ 未开始 |
+| **`T-16`** | M4 / 阶段 5 | 公开上线：建 GitHub 仓 `Geoffrey1003/meddev-signal-tracker`、开 Pages、建 Substack `meddevsignal`、配 Issue 询盘表单、回填 `sources.json` `cta_config`、加根目录 `index.html` 跳转并 `git push` | `DV-01`~`DV-10`, `UN-09`, `UN-10` | 全域 | 用户 + Nyx + Antigravity | `T-15` | 公开站 `HTTP/2 200`，双钩子 CTA 可达，Gate 5 签核通过 | ✅ 已完成（2026-12-26） |
+| **`T-17`** | M5 / 阶段 6 | 更新 `06-launch-experiments.md`，连续 2 周在 LinkedIn / Reddit（`r/MedicalDevices`, `r/RegulatoryAffairs`）/ X 发布英文数据拆解帖引流，追踪留邮/收藏与私信询盘 | `VAL-01`~`VAL-10` | 增长闭环 | 用户 + Antigravity | `T-16` | 至少发布 2 篇带官方编号的数据拆解帖，真实记录漏斗与同行反馈 | 🔄 待发首帖 |
 | **`T-18`** | M5 / 阶段 6 | 14 天验证线复盘：核验是否达成 `≥30` 留邮/收藏 + `≥3` 条真实海外同行私信/定制询盘，归纳后端高客单服务需求并回写新痛点至 `01-market-research.md` 与 DTM | `MR-xx`, `VAL-01`~`VAL-10` | 全域 | 用户 + Antigravity | `T-17` | 输出基于真实数据的复盘与后端服务切入结论，Gate 6 签核通过 | ⬜ 未开始 |
 
 ---
